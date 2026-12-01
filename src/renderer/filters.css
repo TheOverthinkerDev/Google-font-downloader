@@ -1,0 +1,30 @@
+/* ===== Panel Bộ lọc: mục thu gọn, tag vẽ bằng font đại diện, thanh bộ lọc đang bật ===== */
+.fsec{border-bottom:1px solid var(--md-sys-color-outline-variant)}
+.fsec-h{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 4px;border:0;background:none;cursor:pointer;color:var(--md-sys-color-on-surface);font:var(--md-sys-typescale-title-medium);text-align:left;border-radius:var(--md-sys-shape-corner-small);position:relative}
+.fsec-h:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}
+.fsec-h:focus-visible{outline:3px solid var(--md-sys-color-secondary);outline-offset:-2px}
+.fsec-h md-icon{font-size:22px;color:var(--md-sys-color-on-surface-variant)}
+.fsec-t{flex:1}
+.fsec-n{min-width:20px;height:20px;padding:0 6px;border-radius:var(--md-sys-shape-corner-full);background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);font:var(--md-sys-typescale-label-medium);text-align:center;line-height:20px}
+.fsec-n[hidden]{display:none}
+.fsec .chev{transition:transform var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized)}
+.fsec.open .chev{transform:rotate(180deg)}
+.fsec-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized)}
+.fsec.open .fsec-b{grid-template-rows:1fr}
+.fsec-in{overflow:hidden;min-height:0;padding:0 2px}
+.fsec.open .fsec-in{padding:4px 2px 16px}
+.fsec-in .fgroup{margin:0 0 14px}
+.tag-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tgl.tag-b{height:44px;padding:0 10px;border-radius:var(--md-sys-shape-corner-small);background:var(--md-sys-color-surface-container-high);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;letter-spacing:0}
+.tgl.tag-b[aria-pressed=true]{border-radius:var(--md-sys-shape-corner-medium);background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+md-filled-select{--md-filled-select-text-field-container-color:var(--md-sys-color-secondary-container);--md-filled-select-text-field-input-text-color:var(--md-sys-color-on-secondary-container);--md-filled-select-text-field-container-shape:var(--md-sys-shape-corner-medium);--md-filled-select-text-field-top-space:8px;--md-filled-select-text-field-bottom-space:8px;--md-filled-select-text-field-active-indicator-height:0;--md-filled-select-text-field-focus-active-indicator-height:2px;width:100%}
+.lang-slot{margin-top:4px}
+/* thanh bộ lọc đang bật */
+.activebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 0 12px}
+.activebar[hidden]{display:none}
+.achip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 8px 0 12px;border:1px solid var(--md-sys-color-outline-variant);border-radius:var(--md-sys-shape-corner-small);background:var(--md-sys-color-surface-container-low);color:var(--md-sys-color-on-surface-variant);cursor:pointer;font:var(--md-sys-typescale-label-large);
+  transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),border-radius var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-expressive-fast-spatial);animation:pop var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-expressive-fast-spatial) both}
+.achip:hover{background:var(--md-sys-color-surface-container-high)}
+.achip:active{border-radius:var(--md-sys-shape-corner-medium)}
+.achip:focus-visible{outline:3px solid var(--md-sys-color-secondary);outline-offset:2px}
+.achip md-icon{font-size:18px}

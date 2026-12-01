@@ -1,0 +1,206 @@
+/* ===== Bổ sung token M3 + các component dùng chung (nạp SAU mọi file CSS khác) ===== */
+:root{
+  /* color: scrim (modal) + shadow */
+  --md-sys-color-scrim:#000000;
+  /* elevation (shadow chỉ dùng khi cần tách khỏi nội dung; mức theo spec M3) */
+  --_key:color-mix(in srgb,var(--md-sys-color-shadow) 30%,transparent);
+  --_amb:color-mix(in srgb,var(--md-sys-color-shadow) 15%,transparent);
+  --md-sys-elevation-level0:none;
+  --md-sys-elevation-level1:0 1px 2px var(--_key),0 1px 3px 1px var(--_amb);
+  --md-sys-elevation-level2:0 1px 2px var(--_key),0 2px 6px 2px var(--_amb);
+  --md-sys-elevation-level3:0 1px 3px var(--_key),0 4px 8px 3px var(--_amb);
+  --md-sys-elevation-level4:0 2px 3px var(--_key),0 6px 10px 4px var(--_amb);
+  --md-sys-elevation-level5:0 4px 4px var(--_key),0 8px 12px 6px var(--_amb);
+  /* typescale đầy đủ (bổ sung các bậc còn thiếu; @material/web đọc các token -font/-size/-weight/-line-height) */
+  --md-sys-typescale-display-large-font:var(--md-ref-typeface-brand);--md-sys-typescale-display-large-weight:400;--md-sys-typescale-display-large-size:3.5625rem;--md-sys-typescale-display-large-line-height:4rem;
+  --md-sys-typescale-display-medium-font:var(--md-ref-typeface-brand);--md-sys-typescale-display-medium-weight:400;--md-sys-typescale-display-medium-size:2.8125rem;--md-sys-typescale-display-medium-line-height:3.25rem;
+  --md-sys-typescale-headline-small-font:var(--md-ref-typeface-brand);--md-sys-typescale-headline-small-weight:400;--md-sys-typescale-headline-small-size:1.5rem;--md-sys-typescale-headline-small-line-height:2rem;
+  --md-sys-typescale-title-small-font:var(--md-ref-typeface-brand);--md-sys-typescale-title-small-weight:500;--md-sys-typescale-title-small-size:.875rem;--md-sys-typescale-title-small-line-height:1.25rem;
+  --md-sys-typescale-body-large-font:var(--md-ref-typeface-plain);--md-sys-typescale-body-large-weight:400;--md-sys-typescale-body-large-size:1rem;--md-sys-typescale-body-large-line-height:1.5rem;
+  --md-sys-typescale-label-small-font:var(--md-ref-typeface-brand);--md-sys-typescale-label-small-weight:500;--md-sys-typescale-label-small-size:.6875rem;--md-sys-typescale-label-small-line-height:1rem;
+  --md-sys-typescale-display-large:var(--md-sys-typescale-display-large-weight) var(--md-sys-typescale-display-large-size)/var(--md-sys-typescale-display-large-line-height) var(--md-sys-typescale-display-large-font);
+  --md-sys-typescale-headline-small:var(--md-sys-typescale-headline-small-weight) var(--md-sys-typescale-headline-small-size)/var(--md-sys-typescale-headline-small-line-height) var(--md-sys-typescale-headline-small-font);
+  --md-sys-typescale-title-small:var(--md-sys-typescale-title-small-weight) var(--md-sys-typescale-title-small-size)/var(--md-sys-typescale-title-small-line-height) var(--md-sys-typescale-title-small-font);
+  --md-sys-typescale-body-large:var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size)/var(--md-sys-typescale-body-large-line-height) var(--md-sys-typescale-body-large-font);
+  --md-sys-typescale-label-small:var(--md-sys-typescale-label-small-weight) var(--md-sys-typescale-label-small-size)/var(--md-sys-typescale-label-small-line-height) var(--md-sys-typescale-label-small-font);
+  /* emphasized: title-small đậm hơn (Expressive) */
+  --md-sys-typescale-emphasized-title-small:700 var(--md-sys-typescale-title-small-size)/var(--md-sys-typescale-title-small-line-height) var(--md-sys-typescale-title-small-font);
+}
+
+/* ---- elevation theo token ---- */
+.snack,.actionbar,.ic-fab{box-shadow:var(--md-sys-elevation-level3)}
+.sheet{box-shadow:var(--md-sys-elevation-level1)}
+.sel-info{font:var(--md-sys-typescale-emphasized-title-small)}
+
+/* ---- scrim cho modal side sheet ---- */
+.m3-scrim{position:fixed;inset:0;z-index:29;background:var(--md-sys-color-scrim);opacity:0;pointer-events:none;transition:opacity var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard)}
+.m3-scrim.show{opacity:.32;pointer-events:auto}
+
+/* ---- badge M3 (large: 16dp, label-small, error/on-error) ---- */
+.bag-badge,.fsec-n{min-width:16px;height:16px;padding:0 4px;border-radius:var(--md-sys-shape-corner-full);background:var(--md-sys-color-error);color:var(--md-sys-color-on-error);font:var(--md-sys-typescale-label-small);line-height:16px;text-align:center;box-sizing:border-box}
+.bag-badge{top:4px;right:4px}
+
+/* ---- search bar M3: cao 56dp, chữ body-large ---- */
+.sbar{height:56px}
+.sbar input{font:var(--md-sys-typescale-body-large)}
+
+/* ---- segmented button: segment được chọn hiện dấu check ---- */
+.seg-b{display:inline-flex;align-items:center;justify-content:center;gap:0;padding:0 4px;min-width:0;white-space:nowrap}
+.seg-b[aria-pressed=true]::before{content:'check';font-family:'Material Symbols Outlined';font-size:16px;line-height:1;font-feature-settings:'liga';width:16px;overflow:hidden;flex:none;margin-right:2px}
+
+/* ---- tag trong trang chi tiết: dùng đúng màu on-secondary-container thay opacity ---- */
+.tag b{opacity:1;font-weight:500}
+
+/* ---- plain tooltip ---- */
+.m3-tooltip{position:fixed;left:0;top:0;z-index:1000;max-width:240px;min-height:24px;padding:4px 8px;border-radius:var(--md-sys-shape-corner-extra-small);background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface);font:var(--md-sys-typescale-body-small);pointer-events:none;opacity:0;
+  transition:opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard)}
+.m3-tooltip.show{opacity:1}
+.m3-tooltip[hidden]{display:none}
+
+/* ---- gỡ font ---- */
+.qi.done.rm{pointer-events:auto}
+.qi .i-del{display:none;color:var(--md-sys-color-error)}
+.qi.rm:hover .i-main,.qi.rm:focus-within .i-main{display:none}
+.qi.rm:hover .i-del,.qi.rm:focus-within .i-del{display:inline-flex}
+.qi.done:not(.rm){pointer-events:auto;cursor:default}
+.dt-rm{--md-outlined-button-icon-color:var(--md-sys-color-error);--md-outlined-button-hover-icon-color:var(--md-sys-color-error);--md-outlined-button-focus-icon-color:var(--md-sys-color-error);--md-outlined-button-pressed-icon-color:var(--md-sys-color-error)}
+.rm-text{--md-text-button-label-text-color:var(--md-sys-color-error);--md-text-button-hover-label-text-color:var(--md-sys-color-error);--md-text-button-focus-label-text-color:var(--md-sys-color-error);--md-text-button-pressed-label-text-color:var(--md-sys-color-error);--md-text-button-hover-state-layer-color:var(--md-sys-color-error);--md-text-button-pressed-state-layer-color:var(--md-sys-color-error)}
+.actionbar .rm-text{--md-text-button-label-text-color:var(--md-sys-color-on-primary-container);--md-text-button-hover-label-text-color:var(--md-sys-color-on-primary-container)}
+.rm-confirm{--md-filled-button-container-color:var(--md-sys-color-error);--md-filled-button-label-text-color:var(--md-sys-color-on-error)}
+#rmDialog{max-width:440px}
+.rm-list{margin:12px 0 0;font:var(--md-sys-typescale-title-small);color:var(--md-sys-color-on-surface)}
+
+.dialog-layer{position:relative;z-index:100}
+
+/* ===== Unslop (polish): một màu nhấn, ô nhập cùng bo góc, nhịp 4px, chuyển động gọn ===== */
+/* màu: dropdown lọc dùng nền trung tính, màu nhấn chỉ cho trạng thái chọn */
+md-filled-select{--md-filled-select-text-field-container-color:var(--md-sys-color-surface-container-highest);--md-filled-select-text-field-input-text-color:var(--md-sys-color-on-surface);--md-filled-select-text-field-container-shape:var(--md-sys-shape-corner-extra-small)}
+/* font đã cài: nhãn "Đã cài" giữ màu, nút ✓ trung tính (không lặp hai mảng hồng) */
+.qi.done{--md-filled-tonal-icon-button-container-color:var(--md-sys-color-surface-container-high);--md-filled-tonal-icon-button-icon-color:var(--md-sys-color-on-surface-variant)}
+.card.sel .qi.done{--md-filled-tonal-icon-button-container-color:var(--md-sys-color-surface-container-lowest)}
+/* bo góc: mọi ô nhập/select dạng hộp dùng small (8); chỉ thanh tìm kiếm là pill */
+md-outlined-text-field,md-outlined-select{--md-outlined-text-field-container-shape:var(--md-sys-shape-corner-extra-small);--md-outlined-select-text-field-container-shape:var(--md-sys-shape-corner-extra-small)}
+.st-inp,.st-size{--md-outlined-text-field-container-shape:var(--md-sys-shape-corner-extra-small);--md-outlined-select-text-field-container-shape:var(--md-sys-shape-corner-extra-small)}
+.badge{padding:4px 12px;border-radius:var(--md-sys-shape-corner-small)}
+/* type: số liệu tabular, giá trị slider không in đậm 700 */
+.count,.ic-count,.sel-info,.ax-val,.cu-val,.tt-sizeval,.icd-size{font-variant-numeric:tabular-nums}
+.slider-label b{font-weight:500;font-variant-numeric:tabular-nums}
+/* spacing: bỏ khoảng thừa cuối mỗi mục lọc (14 + 16 → 16) */
+.fsec-in .fgroup:last-child{margin-bottom:0}
+.fsec-in>.btn-group,.fsec-in>.tag-grid{margin-bottom:0}
+/* thanh tìm kiếm màn Icon dùng cùng search bar với màn Font */
+.ic-bar .sbar{max-width:640px}
+/* motion: thẻ chỉ mờ dần khi lọc lại, không bay lên + stagger mỗi lần gõ phím */
+@keyframes card-fade{from{opacity:0}}
+.card:not(.sk){animation:card-fade var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard-decelerate) both;animation-delay:0s}
+.badge,.achip,.bag-badge{animation-timing-function:var(--md-sys-motion-easing-emphasized-decelerate)}
+
+/* ---- loading indicator M3 Expressive (loading.js) ---- */
+m3-loading,m3-loading.cookie,.dt-loading m3-loading.cookie,.ic-loading m3-loading.cookie{display:inline-block;flex:none;width:48px;height:48px;background:none;clip-path:none;animation:none}
+m3-loading .ld-shape{fill:var(--md-sys-color-primary)}
+m3-loading[contained] .ld-bg{fill:var(--md-sys-color-primary-container)}
+m3-loading[contained] .ld-shape{fill:var(--md-sys-color-on-primary-container)}
+m3-loading[contained] .ld-shape{transform:scale(.79);transform-origin:24px 24px}
+
+/* ===== Sửa theo audit M3 (2026-12-02) ===== */
+/* ô nhập: spec M3 outlined/filled text field = extra-small (4dp); chỉ search bar là full */
+.icd-hex{--md-outlined-text-field-container-shape:var(--md-sys-shape-corner-extra-small)}
+md-filled-select{--md-filled-select-text-field-container-shape-end-start:0;--md-filled-select-text-field-container-shape-end-end:0}
+
+/* vùng chạm 48dp: nút nhìn thấy 40dp, vùng nhận click mở rộng 4dp trên/dưới (state layer vẫn bo theo nút) */
+.fbtn,.view-b,.seg-b,.tgl{overflow:visible}
+.fbtn::before,.view-b::before,.tgl::before{border-radius:inherit}
+.fbtn::after,.view-b::after,.seg-b::after,.tgl:not(.tag-b)::after{content:'';position:absolute;inset:-4px 0}
+.tgl.tag-b{height:48px;overflow:hidden}
+.achip{position:relative}
+.achip::after{content:'';position:absolute;inset:-8px 0}
+/* tên font trên thẻ: chữ 24dp, vùng chạm 48dp nhờ padding dọc bù bằng margin âm */
+.card-head .name{padding-block:12px;margin-block:-12px}
+
+/* split button M3: hai nửa cùng màu, cách 2dp, góc trong extra-small, mũi tên xoay khi mở menu */
+.actionbar{--split-gap:8px}.dt-status{--split-gap:12px}.split{--split-gap:4px}
+md-filled-button:has(+ .split-caret:not([hidden])){--md-filled-button-container-shape-start-end:var(--md-sys-shape-corner-extra-small);--md-filled-button-container-shape-end-end:var(--md-sys-shape-corner-extra-small)}
+md-filled-button:has(+ .split-caret:not([hidden])) + .split-caret{margin-inline-start:calc(2px - var(--split-gap,8px))}
+.split-caret{--md-filled-icon-button-container-width:40px;--md-filled-icon-button-container-height:40px;--md-filled-icon-button-container-shape-start-start:var(--md-sys-shape-corner-extra-small);--md-filled-icon-button-container-shape-end-start:var(--md-sys-shape-corner-extra-small)}
+.split-caret md-icon{transition:transform var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized)}
+.split-caret.open md-icon{transform:rotate(180deg)}
+
+/* badge đếm (đã chọn / số bộ lọc) là số lượng, không phải cảnh báo → primary */
+.bag-badge,.fsec-n{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
+md-filled-select{--md-filled-select-text-field-active-indicator-height:1px;--md-filled-select-text-field-active-indicator-color:var(--md-sys-color-on-surface-variant)}
+
+/* ===== Tương phản cao (Windows: Cài đặt › Trợ năng › Tương phản / prefers-contrast: more) =====
+   Bảng màu cùng hạt giống #415F91, đẩy chữ/viền/container về gần đen-trắng theo hướng "high contrast" của M3. */
+@media (prefers-contrast:more){
+  :root{
+    --md-sys-color-primary:#1B3A6B;--md-sys-color-on-primary:#FFFFFF;
+    --md-sys-color-primary-container:#2C4C7E;--md-sys-color-on-primary-container:#FFFFFF;
+    --md-sys-color-secondary:#2D3647;--md-sys-color-secondary-container:#3B4456;--md-sys-color-on-secondary-container:#FFFFFF;
+    --md-sys-color-tertiary-container:#553A5A;--md-sys-color-on-tertiary-container:#FFFFFF;
+    --md-sys-color-error:#740006;--md-sys-color-error-container:#98000A;--md-sys-color-on-error-container:#FFFFFF;
+    --md-sys-color-on-surface:#000000;--md-sys-color-on-surface-variant:#24272E;
+    --md-sys-color-outline:#40434A;--md-sys-color-outline-variant:#5E6168;
+    --md-sys-color-surface-container-low:#F0F0F7;--md-sys-color-surface-container:#E2E2E9;--md-sys-color-surface-container-high:#D4D4DB;--md-sys-color-surface-container-highest:#C6C6CD;
+  }
+}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){
+  :root{
+    --md-sys-color-primary:#EBF0FF;--md-sys-color-on-primary:#000000;
+    --md-sys-color-primary-container:#A6C3FC;--md-sys-color-on-primary-container:#000B21;
+    --md-sys-color-secondary-container:#BAC3D8;--md-sys-color-on-secondary-container:#000000;
+    --md-sys-color-tertiary-container:#D9B8DC;--md-sys-color-on-tertiary-container:#000000;
+    --md-sys-color-error:#FFECE9;--md-sys-color-on-error:#000000;--md-sys-color-error-container:#FFAEA4;--md-sys-color-on-error-container:#220001;
+    --md-sys-color-on-surface:#FFFFFF;--md-sys-color-on-surface-variant:#EEEFF9;
+    --md-sys-color-outline:#C0C2CC;--md-sys-color-outline-variant:#C0C2CC;
+    --md-sys-color-surface-container-low:#1D2024;--md-sys-color-surface-container:#2E3036;--md-sys-color-surface-container-high:#393B41;--md-sys-color-surface-container-highest:#45474C;
+  }
+}
+/* thẻ được chọn: nền secondary-container → chữ phải là on-secondary-container (đúng cặp tonal, giữ tương phản ở mọi mức) */
+.card.sel,.card.sel .meta,.card.sel .preview{color:var(--md-sys-color-on-secondary-container)}
+/* progress indicator: xong thì giữ 100% 300ms rồi mờ dần (progress.js finish()) */
+wavy-progress{transition:opacity var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard)}
+wavy-progress.wp-out{opacity:0}
+
+/* ===== Khoảng cách button theo audit (2026-12-02) ===== */
+/* split button trang chi tiết: hai nửa cùng 40dp như ở thanh dưới/sheet */
+.dt-install{--md-filled-button-container-height:40px;--md-filled-button-label-text-size:var(--md-sys-typescale-label-large-size)}
+/* segmented hẹp (Kiểu, Cỡ): bỏ dấu ✓ tuỳ chọn để nhãn không bị dồn, nền tô vẫn báo trạng thái chọn */
+.ic-custom .seg-b[aria-pressed=true]::before,.icd-sizes .seg-b[aria-pressed=true]::before{content:none}
+.ic-custom .seg-b,.icd-sizes .seg-b{padding:0 11px}
+/* nút Bộ lọc (có icon): lề 16 / 24, đã trừ viền 1px */
+.fbtn{padding:0 23px 0 15px}
+/* segmented Dòng/Lưới/Mẫu: lề 12 cân hai bên (trong viền) */
+.view-b{padding:0 11px}
+/* chip từ khoá (assist chip không icon): lề 16, đã trừ viền 1px */
+.tagchip{padding:0 15px}
+/* giá trị cỡ chữ giữa nút −/+: cách mỗi nút 8dp */
+.tt-grp .tt-sizeval{margin:0 6px}
+/* nút sao chép mã HTML cách ô code 8dp */
+.icd-coderow{gap:8px}
+
+/* ===== Đáy navigation rail: Cài đặt + đổi giao diện ===== */
+.rail-foot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:4px}
+.rail-foot md-icon-button{--md-icon-button-icon-color:var(--md-sys-color-on-surface-variant);--md-icon-button-hover-icon-color:var(--md-sys-color-on-surface)}
+/* đổi giao diện: màu chuyển ngắn (chỉ trong lúc đổi, reduced-motion thì không gắn class) */
+.theme-anim,.theme-anim *,.theme-anim *::before,.theme-anim *::after{
+  transition:background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),fill var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),stroke var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard)!important}
+
+/* ===== Dialog Cài đặt ===== */
+.settings-dialog{width:min(520px,calc(100vw - 48px));max-height:min(720px,calc(100% - 48px))}
+.st{display:flex;flex-direction:column;gap:20px}
+.st-sec{display:flex;flex-direction:column;gap:8px}
+.st-h{margin:0;font:var(--md-sys-typescale-title-small);color:var(--md-sys-color-on-surface)}
+.st-note{margin:0;font:var(--md-sys-typescale-body-small);color:var(--md-sys-color-on-surface-variant)}
+.st .seg-b{padding:0 12px}
+.st-text{width:100%}
+.st-about{padding-top:16px;border-top:1px solid var(--md-sys-color-outline-variant)}
+.st-app{display:flex;align-items:center;gap:12px;margin:0;font:var(--md-sys-typescale-body-large);color:var(--md-sys-color-on-surface)}
+.st-logo{flex:none}
+
+/* ===== Focus ring cho các vùng tắt outline mặc định (audit a11y) ===== */
+/* ô tìm kiếm: giữ viền primary khi focus, thêm vòng secondary 3px khi focus bằng bàn phím (giống mọi control khác) */
+.sbar:has(input:focus-visible){outline:3px solid var(--md-sys-color-secondary);outline-offset:2px}
+/* lưới icon cuộn được bằng bàn phím: vòng bên trong mép (vùng cuộn sát panel hai bên) */
+.ic-scroll:focus-visible{outline:3px solid var(--md-sys-color-secondary);outline-offset:-3px;border-radius:var(--md-sys-shape-corner-medium)}
+/* type tester: thêm viền 2px primary khi đang gõ để thấy rõ vùng nhập kể cả khi focus bằng chuột */
+.tt-edit:focus{box-shadow:inset 0 0 0 2px var(--md-sys-color-primary)}

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# working screenshots in the project root (README images live in docs/)
+/*.png
+__pycache__/

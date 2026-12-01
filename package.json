@@ -1,0 +1,46 @@
+{
+  "name": "fontdock",
+  "version": "0.1.0",
+  "description": "Find, preview and install Google Fonts straight into Windows",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "test": "node src/main/installer.test.js && node src/main/gfonts.test.js"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.theoverthinkerdev.fontdock",
+    "productName": "FontDock",
+    "files": [
+      "src/**/*",
+      "!src/**/*.test.js",
+      "package.json",
+      "build/icon.ico"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "FontDock-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "@material/web": "^2.5.0"
+  },
+  "author": "TheOverthinkerDev",
+  "license": "MIT",
+  "homepage": "https://github.com/TheOverthinkerDev/Google-font-quick-downloader",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheOverthinkerDev/Google-font-quick-downloader.git"
+  }
+}

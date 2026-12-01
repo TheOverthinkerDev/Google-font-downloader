@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- CSP: script chỉ từ file của app + đúng khối importmap bên dưới (hash sha256; sửa importmap thì phải tính lại hash).
+     style 'unsafe-inline' cho style="" và CSS @font-face trang chi tiết tự chèn; font/CSS Google Fonts cho xem trước font. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HJFK5hwsT3tFwZmd9xlH8XZzoBs+edMZrZb2SJOpd4E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FontDock</title>
+<link rel="stylesheet" href="fonts/fonts.css"> <!-- Roboto Flex + Material Symbols Outlined đóng gói: chạy được offline -->
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="detail.css">
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="filters.css">
+<link rel="stylesheet" href="topbar.css">
+<link rel="stylesheet" href="m3.css">
+<script type="importmap">
+{ "imports": {
+  "@material/web/": "../../node_modules/@material/web/",
+  "tslib": "../../node_modules/tslib/tslib.es6.mjs",
+  "lit": "../../node_modules/lit/index.js",
+  "lit/": "../../node_modules/lit/",
+  "lit-html": "../../node_modules/lit-html/lit-html.js",
+  "lit-html/": "../../node_modules/lit-html/",
+  "lit-element/": "../../node_modules/lit-element/",
+  "@lit/reactive-element": "../../node_modules/@lit/reactive-element/reactive-element.js",
+  "@lit/reactive-element/": "../../node_modules/@lit/reactive-element/"
+} }
+</script>
+</head>
+<body>
+<div class="app" data-screen="font">
+  <nav class="rail" aria-label="Điều hướng chính">
+    <button type="button" class="rail-dest" data-screen="font" aria-current="page"><span class="rail-pill"><md-icon>font_download</md-icon></span><span class="rail-label">Font</span></button>
+    <button type="button" class="rail-dest" data-screen="icons"><span class="rail-pill"><md-icon>emoji_symbols</md-icon></span><span class="rail-label">Icon</span></button>
+    <div class="rail-foot">
+      <md-icon-button id="settingsBtn" aria-label="Cài đặt" title="Cài đặt" aria-haspopup="dialog"><md-icon>settings</md-icon></md-icon-button>
+      <md-icon-button id="themeBtn" aria-label="Giao diện"><md-icon>brightness_auto</md-icon></md-icon-button>
+    </div>
+  </nav>
+  <section id="screen-icons" class="icons custom-open" hidden></section>
+  <header class="appbar">
+    <svg class="logo" viewBox="0 0 512 512" width="36" height="36" aria-hidden="true"><use href="icon.svg#logo"/></svg>
+    <h1>FontDock</h1>
+    <div class="sbar">
+      <md-icon>search</md-icon>
+      <input id="q" type="search" placeholder="Tìm font" aria-label="Tìm font theo tên" autocomplete="off">
+      <span class="sdiv" aria-hidden="true"></span>
+      <button type="button" id="sortBtn" class="sortbtn" aria-haspopup="menu" aria-label="Sắp xếp theo"><span class="sort-lab">Sắp xếp theo</span><span class="sort-row"><span id="sortVal">Phổ biến nhất</span><md-icon>arrow_drop_down</md-icon></span></button>
+      <md-menu id="sortMenu" anchor="sortBtn" positioning="popover"></md-menu>
+    </div>
+    <span class="bag-wrap"><md-filled-tonal-icon-button id="bagBtn" aria-label="Xem các font đã chọn" title="Xem các font đã chọn"><md-icon>shopping_bag</md-icon></md-filled-tonal-icon-button><span id="bagBadge" class="bag-badge" hidden></span></span>
+  </header>
+
+  <aside class="filters" id="filters"></aside>
+
+  <main class="content">
+    <div class="stack">
+      <div class="toolbar">
+        <button type="button" id="filterBtn" class="fbtn" aria-pressed="true"><md-icon>close</md-icon>Bộ lọc</button>
+        <span id="count" class="count"></span>
+        <div class="vseg" role="group" aria-label="Kiểu hiển thị">
+          <button type="button" class="view-b" data-v="list" aria-pressed="false"><md-icon>view_list</md-icon>Dòng</button>
+          <button type="button" class="view-b" data-v="grid" aria-pressed="true"><md-icon>grid_view</md-icon>Lưới</button>
+          <button type="button" class="view-b" data-v="spec" aria-pressed="false"><md-icon>image</md-icon>Mẫu</button>
+        </div>
+      </div>
+    <section class="preview-bar">
+      <md-outlined-text-field id="sample" label="Chữ xem trước" class="sample-field"></md-outlined-text-field>
+      <label class="slider-label"><span>Cỡ chữ: <b id="sizeV">40</b>px</span>
+        <md-slider id="size" min="12" max="120" value="40" labeled></md-slider></label>
+      <label class="slider-label"><span>Độ đậm: <b id="wV">400</b></span>
+        <md-slider id="weight" min="100" max="900" step="100" value="400" labeled></md-slider></label>
+    </section>
+    </div>
+    <div id="activebar" class="activebar" aria-label="Bộ lọc đang bật" hidden></div>
+    <div id="loader" class="loader" role="status" aria-live="polite">
+      <div class="loader-head"><m3-loading id="cookie" class="cookie" aria-hidden="true"></m3-loading><span id="loaderText">Đang tải danh sách font…</span></div>
+      <div class="grid skeletons"><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div></div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div id="sentinel" class="sentinel"></div>
+    <p id="empty" class="empty" hidden>Không có font nào khớp bộ lọc.</p>
+  </main>
+
+  <div id="actionbar" class="actionbar">
+    <span id="selInfo" class="sel-info"></span>
+    <md-text-button id="retryBtn" hidden>Thử lại</md-text-button>
+    <md-text-button id="clearSel">Bỏ chọn</md-text-button>
+    <md-text-button id="rmBtn" class="rm-text" hidden>Gỡ font</md-text-button>
+    <md-filled-button id="installBtn"><md-icon slot="icon">download</md-icon><span id="installLabel"></span></md-filled-button>
+  </div>
+  <md-dialog id="rmDialog" type="alert">
+    <span slot="headline">Gỡ font?</span>
+    <form slot="content" id="rmForm" method="dialog">Các ứng dụng đang dùng font này có thể cần khởi động lại.<p class="rm-list"></p></form>
+    <div slot="actions"><md-text-button class="rm-cancel">Huỷ</md-text-button><md-filled-button class="rm-confirm">Gỡ</md-filled-button></div>
+  </md-dialog>
+  <md-dialog id="settingsDialog" class="settings-dialog">
+    <span slot="headline">Cài đặt</span>
+    <div slot="content" class="st">
+      <section class="st-sec"><h3 class="st-h" id="st-theme-lab">Giao diện</h3>
+        <div class="seg st-theme" role="group" aria-labelledby="st-theme-lab"><button type="button" class="seg-b" data-t="system">Hệ thống</button><button type="button" class="seg-b" data-t="light">Sáng</button><button type="button" class="seg-b" data-t="dark">Tối</button></div></section>
+      <section class="st-sec"><h3 class="st-h" id="st-var-lab">Kiểu cài mặc định</h3>
+        <div class="seg st-var" role="group" aria-labelledby="st-var-lab"><button type="button" class="seg-b" data-v="static">Bản tĩnh</button><button type="button" class="seg-b" data-v="variable">Bản biến thiên</button><button type="button" class="seg-b" data-v="all">Cả hai</button></div>
+        <p class="st-note">Bản tĩnh tương thích mọi phần mềm; bản biến thiên gọn hơn, chỉnh được trục ở app có hỗ trợ.</p></section>
+      <section class="st-sec"><h3 class="st-h">Chữ xem trước mặc định</h3>
+        <md-outlined-text-field class="st-text" label="Câu mẫu" supporting-text="Để trống để dùng câu mặc định"></md-outlined-text-field></section>
+      <section class="st-sec st-about"><h3 class="st-h">Giới thiệu</h3>
+        <p class="st-app"><svg class="st-logo" viewBox="0 0 512 512" width="24" height="24" aria-hidden="true"><use href="icon.svg#logo"/></svg>FontDock · phiên bản 0.1.0</p>
+        <p class="st-note">Dữ liệu font và icon từ Google Fonts. Mỗi font dùng theo giấy phép riêng của font đó.</p></section>
+    </div>
+    <div slot="actions"><md-text-button class="st-close">Đóng</md-text-button></div>
+  </md-dialog>
+  <div id="snack" class="snack" role="status"><span id="snackText"></span><md-text-button id="snackClose">Đóng</md-text-button></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
