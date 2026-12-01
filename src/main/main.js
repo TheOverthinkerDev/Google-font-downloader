@@ -21,7 +21,10 @@ function createWindow() {
   const openExt = (url) => { if (/^https?:\/\//.test(url)) shell.openExternal(url); };
   win.webContents.setWindowOpenHandler(({ url }) => { openExt(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { e.preventDefault(); openExt(url); });
-  win.webContents.session.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
+  // only clipboard write (icon "copy HTML" uses navigator.clipboard.writeText); no read, camera, etc.
+  const allowed = (perm) => perm === 'clipboard-sanitized-write';
+  win.webContents.session.setPermissionRequestHandler((_wc, perm, cb) => cb(allowed(perm)));
+  win.webContents.session.setPermissionCheckHandler((_wc, perm) => allowed(perm));
   win.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
   return win;
 }
